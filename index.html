@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Idade & Peso nos Planetas — Sistema Solar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #000011, #000000);
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin: 10px 0;
+      font-size: 2rem;
+    }
+
+    .lead {
+      font-size: 1.2rem;
+      opacity: 0.8;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    input {
+      padding: 8px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      background: #00aaff;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0088cc;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      overflow: hidden;
+      text-align: center;
+      padding: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0, 170, 255, 0.7);
+    }
+
+    .planet-img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      background: rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Idade & Peso nos Planetas</h1>
+    <p class="lead">Descubra sua idade e peso em todos os planetas do Sistema Solar</p>
+    <div class="controls">
+      <div class="field">
+        <label for="idade">Idade (anos)</label>
+        <input id="idade" type="number" value="18">
+      </div>
+      <div class="field">
+        <label for="peso">Peso (kg)</label>
+        <input id="peso" type="number" value="70">
+      </div>
+      <button id="calcular">Calcular</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="gridPlanetas"></div>
+  </main>
+
+  <footer>
+    Feito para seu projeto — imagens da NASA e Wikipedia.
+  </footer>
+
+  <script>
+    const planetas = [
+      { nome: "Mercúrio", img: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg", gravidade: 3.7, ano: 0.24 },
+      { nome: "Vênus", img: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg", gravidade: 8.87, ano: 0.62 },
+      { nome: "Terra", img: "https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg", gravidade: 9.81, ano: 1 },
+      { nome: "Marte", img: "https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg", gravidade: 3.71, ano: 1.88 },
+      { nome: "Júpiter", img: "https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg", gravidade: 24.79, ano: 11.86 },
+      { nome: "Saturno", img: "https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg", gravidade: 10.44, ano: 29.46 },
+      { nome: "Urano", img: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg", gravidade: 8.69, ano: 84.01 },
+      { nome: "Netuno", img: "https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg", gravidade: 11.15, ano: 164.8 }
+    ];
+
+    document.getElementById("calcular").addEventListener("click", () => {
+      const idade = parseFloat(document.getElementById("idade").value);
+      const peso = parseFloat(document.getElementById("peso").value);
+
+      const grid = document.getElementById("gridPlanetas");
+      grid.innerHTML = "";
+
+      planetas.forEach(p => {
+        const idadePlaneta = (idade / p.ano).toFixed(2);
+        const pesoPlaneta = (peso * (p.gravidade / 9.81)).toFixed(2);
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${p.img}" class="planet-img" alt="${p.nome}">
+          <h2>${p.nome}</h2>
+          <p>Idade: ${idadePlaneta} anos</p>
+          <p>Peso: ${pesoPlaneta} kg</p>
+        `;
+        grid.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>
